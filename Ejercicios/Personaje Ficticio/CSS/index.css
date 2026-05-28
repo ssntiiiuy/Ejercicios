@@ -15,16 +15,14 @@ html {
 }
 
 body {
-  font-family: 'JetBrains Mono', monospace;
-  background-image:
-    linear-gradient(rgba(3, 7, 18, 0.85), rgba(3, 7, 18, 0.9)),
-    url('ImagenesMias/Fondo.jpg');
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  min-height: 100vh;
-  color: white;
+    font-family: 'JetBrains Mono', monospace;
+    background-image: linear-gradient(rgba(3, 7, 18, 0.85), rgba(3, 7, 18, 0.9)), url('../ImagenesMias/Fondo.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: white;
 }
 
 /* header */
