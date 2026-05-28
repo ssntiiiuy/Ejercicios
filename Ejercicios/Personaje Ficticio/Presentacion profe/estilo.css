@@ -1,0 +1,117 @@
+/* ==========================================================================
+   1. EL ESCENARIO (Contenedor Padre)
+   ========================================================================== */
+.escenario {
+  position: relative;     /* Fundamental para que el personaje se ubique respecto a esto */
+  width: 100%;
+  height: 450px;
+  background: radial-gradient(circle, #34495e, #1a252f); /* Un fondo con degradado cheto */
+  display: flex;
+  justify-content: center; /* Centra el personaje horizontalmente */
+  align-items: center;     /* Centra el personaje verticalmente */
+  overflow: hidden;        /* Si algo se sale del escenario, se oculta */
+}
+
+/* ==========================================================================
+   2. EL PERSONAJE (Estructura general)
+   ========================================================================== */
+.personaje {
+  position: relative;
+  width: 150px;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Aplicamos la animación de "flotar" que creamos abajo */
+  animation: flotar 3s ease-in-out infinite;
+}
+
+/* Cabeza */
+.cabeza {
+  width: 100px;
+  height: 100px;
+  background-color: #ecf0f1; /* Blanco grisáceo */
+  border-radius: 50%;        /* Lo hace un círculo perfecto */
+  position: relative;
+  z-index: 2;                /* Capa por encima del cuerpo */
+}
+
+/* Contenedor de los ojos */
+.cara {
+  display: flex;
+  justify-content: space-around;
+  width: 60px;
+  margin: 35px auto 0 auto; /* Los baja un toque para que queden centrados en la cara */
+}
+
+/* Estilo base para ambos ojos */
+.ojo {
+  width: 12px;
+  height: 18px;
+  background-color: #2c3e50; /* Ojos oscuros */
+  border-radius: 50%;
+  /* Animación de parpadeo: dura poquito (0.2s) pero se repite cada 4 segundos */
+  animation: parpadear 4s linear infinite;
+}
+
+/* Cuerpo */
+.cuerpo {
+  width: 90px;
+  height: 120px;
+  background-color: #ecf0f1;
+  border-radius: 20px 20px 80px 80px; /* Bordes redondeados abajo para tipo fantasmita */
+  margin-top: -10px; /* Lo solapa un poquito con la cabeza para que no quede separado */
+  z-index: 1;
+}
+
+/* La Sombra */
+.sombra {
+  position: absolute;
+  bottom: -30px; /* Va por fuera del cuerpo, abajo del todo */
+  width: 100px;
+  height: 15px;
+  background-color: rgba(0, 0, 0, 0.3); /* Negro con transparencia */
+  border-radius: 50%;
+  z-index: 0;
+  /* Animación independiente para que se achique cuando el personaje sube */
+  animation: achicarSombra 3s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   3. LAS ANIMACIONES (El cerebro del movimiento)
+   ========================================================================== */
+
+/* Animación 1: Flotar (Mueve todo el personaje arriba y abajo) */
+@keyframes flotar {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px); /* Sube 20 píxeles a mitad de camino */
+  }
+  100% {
+    transform: translateY(0px); /* Vuelve al inicio */
+  }
+}
+
+/* Animación 2: El parpadeo de los ojos */
+@keyframes parpadear {
+  0%, 95%, 100% {
+    transform: scaleY(1); /* Ojo abierto normal */
+  }
+  97.5% {
+    transform: scaleY(0.1); /* Se aplasta por completo (pestañeo) en una fracción de segundo */
+  }
+}
+
+/* Animación 3: La sombra reacciona al personaje */
+@keyframes achicarSombra {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.7); /* Cuando el personaje sube, la sombra se achica */
+    opacity: 0.5;          /* Y se vuelve más tenue porque está más lejos */
+  }
+}

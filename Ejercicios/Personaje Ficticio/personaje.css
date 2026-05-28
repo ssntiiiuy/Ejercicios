@@ -1,0 +1,221 @@
+html {
+  scroll-behavior: smooth; /* para que el scroll sea suave */
+  --celeste: #0f91a8;
+  --fondo-espacio: #030712;
+  --gris-nave: #0f172a;
+  --rojo: #be3026;
+  --gris-celeste: rgba(6, 182, 212, 0.15);
+}
+
+/* es un reset para evitar márgenes y paddings inesperados */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'JetBrains Mono', monospace;
+  background-image:
+    linear-gradient(rgba(3, 7, 18, 0.85), rgba(3, 7, 18, 0.9)),
+    url('ImagenesMias/Fondo.jpg');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: white;
+}
+
+/* header */
+header {
+  background-color: rgba(3, 7, 18, 0.9);
+  border-bottom: 2px solid var(--gris-celeste);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header p {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--rojo);
+}
+
+.link-menu {
+  color: var(--rojo);
+  text-decoration: none; /* para quitar el subrayado del link */
+  font-size: 12px;
+  border: 1px solid var(--rojo);
+  padding: 5px 15px;
+  border-radius: 4px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* es un hover para el link del header */
+.link-menu:hover {
+  background-color: var(--rojo);
+  color: var(--fondo-espacio);
+}
+
+/* titulo */
+.titulo {
+  padding: 100px 20px 60px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 30%, rgba(148, 36, 8, 0.15) 0%, transparent 60%);
+}
+
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  letter-spacing: 4px;
+  margin: 10px 0;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.subtitulo {
+  color: #64748b;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-top: 8px;
+}
+
+.linea {
+  height: 2px;
+  width: 200px;
+  background: linear-gradient(to right, transparent, var(--rojo), transparent);
+  margin: 30px auto 0;
+}
+
+/* modulos */
+
+.modulos {
+  display: flex; /* sirve para crear una grilla flexible */
+  flex-wrap: wrap; /* permite que los módulos se ajusten a la siguiente línea si no caben en una sola fila */
+  justify-content: center; /* centra los módulos horizontalmente */
+  gap: 30px; /* espacio entre los módulos */
+  padding: 40px 20px 100px; /* espacio alrededor de la sección de módulos */
+  max-width: 1200px; /* ancho máximo de la sección de módulos */
+  margin: 0 auto; /* centra la sección de módulos horizontalmente */
+}
+
+.modulo {
+  border: 1px solid var(--gris-celeste);
+  border-radius: 12px;
+  width: 23rem;
+  overflow: hidden; /* para que las imágenes no se salgan del módulo */
+  box-shadow: 0 10px 30px rgba(6, 7, 59, 0.5);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+.modulo:hover {
+  transform: translateY(-10px);
+  border-color: var(--celeste); /* cambia el color del borde al pasar el mouse por encima */
+  box-shadow: 0 20px 40px var(--gris-celeste); /* sirve para cuando pasas el mouse por encima haga una sombra de colores */
+}
+
+/* contenido de los modulos */
+/* este div sirve para las posiciones */
+.img {
+  position: relative;
+  height: 180px;
+}
+
+.foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* para que no se deforme */
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); /* para que el zoom sea suave */
+}
+
+/* zoom cuando pones el mouse en la foto */
+.modulo:hover .foto {
+  transform: scale(1.25) rotate(1deg);
+}
+
+/* texto sobre la imagen */
+.texto-imagen {
+  position: absolute; /* sirve para posicionar el texto sobre la imagen */
+  bottom: 12px;
+  left: 12px;
+  background-color: rgba(3, 7, 12, 0.85);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  color: var(--celeste);
+  letter-spacing: 1px;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+/* contenido del módulo */
+.contenido {
+  padding: 24px; /* espacio alrededor del contenido */
+}
+
+/* título del módulo */
+.modulo h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 18px;
+  color: white;
+  margin-bottom: 12px;
+}
+
+/* contenido del módulo */
+.contenido p {
+  color: #94a3b8;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+/* negrita */
+b {
+  color: var(--celeste);
+}
+
+/* cursiva */
+i {
+  color: rgba(209, 24, 24, 0.849);
+}
+
+/* footer */
+footer {
+  border-top: 1px solid var(--gris-celeste);
+  background-color: #0c1225;
+  padding: 25px 20px;
+  font-size: 11px;
+}
+
+
+footer p {
+  display: flex; /*  */
+  align-items: center;
+  gap: 10px;
+  color: var(--rojo);
+}
+
+.led-rojo {
+  width: 8px;
+  height: 8px;
+  background-color: var(--rojo);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--rojo);
+  /* Animación de parpadeo en el led */
+  animation: parpadeo 2s infinite;
+}
+
+/* Animación de parpadeo del led */
+@keyframes parpadeo {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
