@@ -9,79 +9,181 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
 
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRlI4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <!-- CSS propio -->
   <link rel="stylesheet" href="../css/index.css">
 </head>
 <body>
 
-  <!-- header -->
+  <!-- HEADER: logo izquierda, tabs derecha en fila -->
   <header>
     <p>Pedro Miguel</p>
-    <a href="#modulos" class="link-menu">MÓDULOS</a> <!-- el link apunta al id del main -->
+
+    <nav class="header-nav">
+      <button class="tab-btn active" data-target="tab-todas">TODOS</button>
+      <button class="tab-btn" data-target="tab-nacional">NACIONAL</button>
+      <button class="tab-btn" data-target="tab-hobbies">HOBBIES</button>
+      <button class="tab-btn" data-target="tab-comida">COMIDA</button>
+      <button class="tab-btn" data-target="tab-musica">MÚSICA</button>
+    </nav>
   </header>
 
-  <!-- titulo -->
+  <!-- TÍTULO -->
   <section class="titulo">
     <h1>PEDRO MIGUEL</h1>
     <p class="subtitulo">Uruguay</p>
     <div class="linea"></div>
   </section>
 
-  <!-- main tiene id para el link del header -->
-  <main id="modulos" class="modulos">
+  <!-- CARDS: cada tab-panel tiene su grilla -->
+  <main id="modulos">
 
-    <article class="modulo">
-      <div class="img">
-        <img class="foto" src="../ImagenesMias/ChinoRecoba.jpg" alt="Foto del chino recoba">
-        <div class="texto-imagen">Chino recoba</div>
-      </div>
-      <div class="contenido">
-        <h3>Nacional</h3>
-        <p>Soy hincha del <b>Club Nacional de Football</b> desde que tengo memoria. Me considero una persona apasionada por el fútbol y por mis colores.<i> "Desde que te conocí fuiste lo mejor para mi"</i></p>
-      </div>
-    </article>
+    <!-- TODAS (vista por defecto: 2x2) -->
+    <div class="tab-panel active" id="tab-todas">
+      <div class="cards-grid">
 
-    <article class="modulo">
-      <div class="img">
-        <img class="foto" src="../ImagenesMias/GTAV.webp" alt="Foto de GTA V">
-        <div class="texto-imagen">GTA</div>
-      </div>
-      <div class="contenido">
-        <h3>Hobbies</h3>
-        <p>En mis tiempos libres me gusta mirar peliculas o alguna serie. A veces, preferio jugar en la play al FIFA, GTA o cualquier otro juego.</p>
-      </div>
-    </article>
+        <article class="card">
+          <div class="card-img-wrapper">
+            <img class="card-img-top" src="../ImagenesMias/ChinoRecoba.jpg" alt="Chino Recoba">
+            <span class="card-badge">Chino Recoba</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Nacional</h5>
+            <p class="card-text">Soy hincha del <b>Club Nacional de Football</b> desde que tengo memoria. Me considero una persona apasionada por el fútbol y por mis colores. <i>"Desde que te conocí fuiste lo mejor para mi"</i></p>
+          </div>
+        </article>
 
-    <article class="modulo">
-      <div class="img">
-        <img class="foto" src="../ImagenesMias/milanesa.webp" alt="Foto de una milanesa">
-        <div class="texto-imagen">Milanesa</div>
-      </div>
-      <div class="contenido">
-        <h3>Comida</h3>
-        <p>Me encanta la comida uruguaya. Mi plato favorito es la milanesa, acompañada de papas fritas. Igual siempre busco probar nuevos platos. Creo que la mejor forma de conocer una cultura es a través de su comida.</p>
-      </div>
-    </article>
+        <article class="card">
+          <div class="card-img-wrapper">
+            <img class="card-img-top" src="../ImagenesMias/GTAV.webp" alt="GTA V">
+            <span class="card-badge">GTA</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Hobbies</h5>
+            <p class="card-text">En mis tiempos libres me gusta mirar películas o alguna serie. A veces, prefiero jugar en la play al FIFA, GTA o cualquier otro juego.</p>
+          </div>
+        </article>
 
-    <article class="modulo">
-      <div class="img">
-        <img class="foto" src="../ImagenesMias/lvp.webp" alt="Foto de La Vela Puerca">
-        <div class="texto-imagen">Concierto</div>
+        <article class="card">
+          <div class="card-img-wrapper">
+            <img class="card-img-top" src="../ImagenesMias/milanesa.webp" alt="Milanesa">
+            <span class="card-badge">Milanesa</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Comida</h5>
+            <p class="card-text">Me encanta la comida uruguaya. Mi plato favorito es la milanesa, acompañada de papas fritas. Creo que la mejor forma de conocer una cultura es a través de su comida.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img-wrapper">
+            <img class="card-img-top" src="../ImagenesMias/lvp.webp" alt="La Vela Puerca">
+            <span class="card-badge">Concierto</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Música</h5>
+            <p class="card-text">El motor del día a día. Una playlist con <b>lo que venga</b>, estudiando, en el gimnasio o en el bondi. Mi género preferido es el rock uruguayo.</p>
+          </div>
+        </article>
+
       </div>
-      <div class="contenido">
-        <h3>Musica</h3>
-        <p>El motor del dia a dia. Una playlist con <b>lo que venga</b>, estudiando, en el gimnasio o en el bondi. Mis género preferido es el rock uruguayo, pero estoy dispuesto a escuchar de todo.</p>
+    </div>
+
+    <!-- NACIONAL -->
+    <div class="tab-panel" id="tab-nacional">
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-img-wrapper">
+            <img class="card-img-top" src="../ImagenesMias/ChinoRecoba.jpg" alt="Chino Recoba">
+            <span class="card-badge">Chino Recoba</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Nacional</h5>
+            <p class="card-text">Soy hincha del <b>Club Nacional de Football</b> desde que tengo memoria. Me considero una persona apasionada por el fútbol y por mis colores. <i>"Desde que te conocí fuiste lo mejor para mi"</i></p>
+          </div>
+        </article>
       </div>
-    </article>
+    </div>
+
+    <!-- HOBBIES -->
+    <div class="tab-panel" id="tab-hobbies">
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-img-wrapper">
+            <img class="card-img-top" src="../ImagenesMias/GTAV.webp" alt="GTA V">
+            <span class="card-badge">GTA</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Hobbies</h5>
+            <p class="card-text">En mis tiempos libres me gusta mirar películas o alguna serie. A veces, prefiero jugar en la play al FIFA, GTA o cualquier otro juego.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- COMIDA -->
+    <div class="tab-panel" id="tab-comida">
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-img-wrapper">
+            <img class="card-img-top" src="../ImagenesMias/milanesa.webp" alt="Milanesa">
+            <span class="card-badge">Milanesa</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Comida</h5>
+            <p class="card-text">Me encanta la comida uruguaya. Mi plato favorito es la milanesa, acompañada de papas fritas. Creo que la mejor forma de conocer una cultura es a través de su comida.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- MÚSICA -->
+    <div class="tab-panel" id="tab-musica">
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-img-wrapper">
+            <img class="card-img-top" src="../ImagenesMias/lvp.webp" alt="La Vela Puerca">
+            <span class="card-badge">Concierto</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Música</h5>
+            <p class="card-text">El motor del día a día. Una playlist con <b>lo que venga</b>, estudiando, en el gimnasio o en el bondi. Mi género preferido es el rock uruguayo.</p>
+          </div>
+        </article>
+      </div>
+    </div>
 
   </main>
 
-  <!-- CORRECCIÓN: el span y el p estaban invertidos, ahora el span va DENTRO del p -->
   <footer>
     <p>
       <span class="led-rojo"></span>
       Trabajo de programacion.
     </p>
   </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FkyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQblTxl" crossorigin="anonymous"></script>
+
+  <!-- Lógica de tabs propia, sin depender del JS de Bootstrap para esto -->
+  <script>
+    const btns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // quitar activo de todos
+        btns.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+
+        // activar el clickeado
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+      });
+    });
+  </script>
 
 </body>
 </html>
